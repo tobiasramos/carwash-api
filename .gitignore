@@ -11,4 +11,6 @@ build/
 .claude/
 .cursor/
 .devin/
-EOFprisma/*.db*
+prisma/*.db*
+prisma/dev.db
+EOF
