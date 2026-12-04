@@ -1,0 +1,66 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  password     String
+  phone        String
+  role         String        @default("CLIENT") // "CLIENT" ou "ADMIN"
+  vehicles     Vehicle[]
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Vehicle {
+  id           String        @id @default(uuid())
+  brand        String
+  model        String
+  plate        String        @unique
+  type         String        // "MOTO_LOW", "MOTO_HIGH", "CAR_HATCH", "CAR_SEDAN", "CAR_SUV", "HEAVY"
+  userId       String
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Service {
+  id           String        @id @default(uuid())
+  name         String
+  description  String?
+  price        Decimal
+  durationMin  Int
+  vehicleType  String        // Tipo de veículo compatível com este serviço
+  appointments Appointment[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Appointment {
+  id            String             @id @default(uuid())
+  date          DateTime
+  endTime       DateTime
+  status        String             @default("SCHEDULED") // "SCHEDULED", "IN_PROGRESS", "READY_FOR_PICKUP", "FINISHED", "CANCELED"
+  boxNumber     Int?
+  
+  userId        String
+  user          User               @relation(fields: [userId], references: [id])
+  
+  vehicleId     String
+  vehicle       Vehicle            @relation(fields: [vehicleId], references: [id])
+  
+  serviceId     String
+  service       Service            @relation(fields: [serviceId], references: [id])
+  
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+}
