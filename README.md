@@ -75,7 +75,6 @@ Crie um arquivo `.env` na raiz do projeto com as variáveis necessárias:
 | :--------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Dias de funcionamento**    | Segunda-feira a Sábado (fechado aos domingos)                                                                                                                    |
 | **Horário de atendimento**   | 08:00 às 17:00 (respeitando a duração total do serviço)                                                                                                          |
-| **Janela de agendamento**    | A partir do horário atual até no máximo **7 dias** à frente                                                                                                      |
 | **Tolerância de chegada**    | O cliente deve chegar com pelo menos **10 minutos de antecedência** para confirmar o agendamento; atrasos acima desse limite resultam em cancelamento automático |
 | **Compatibilidade de porte** | Os serviços exigem compatibilidade com a categoria do veículo cadastrado                                                                                         |
 
