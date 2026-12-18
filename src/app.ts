@@ -22,7 +22,7 @@ app.use(
       const isAllowedList = allowedOrigins.includes(cleanOrigin);
       const isVercelPreview =
         /^https:\/\/carwash-[a-z0-9-]+-tobias-ramos-projects\.vercel\.app$/.test(
-          cleanOrigin,
+          "https://carwash-amxpvjz51-tobias-ramos-projects.vercel.app",
         );
 
       if (isAllowedList || isVercelPreview) {
